@@ -1,0 +1,63 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDMAX • Quản trị nội dung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;background:#f1f2f3;color:#202022}
+header,nav,.row,.tools,.group,.entry,.thumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{background:#231f20;padding:16px 4%;color:white}header img{width:125px;margin-right:14px}header span{margin-right:auto}
+main{width:92%;max-width:1480px;margin:26px auto;display:grid;grid-template-columns:minmax(290px,34%) 1fr;gap:28px;align-items:start}
+button,input,textarea{font:inherit;border:1px solid #ccc;padding:10px 14px;background:white;border-radius:5px;color:inherit;min-width:0}
+button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#111;background:#eee;color:black}
+header button{color:white;background:transparent;border-color:#777}
+.primary,.on{background:#231f20;color:white;border-color:#231f20}header .primary{background:white;color:black}
+h1,h2{margin:0;font-size:23px}label{display:block;font-weight:600;margin:18px 0 6px}input,textarea{width:100%}textarea{min-height:215px;resize:vertical}
+aside,form{background:white;border-radius:9px;padding:22px;min-width:0}aside{position:sticky;top:14px}
+nav button{flex:1}#entries{max-height:58vh;overflow:auto;margin-top:14px}
+.entry{display:flex;width:100%;text-align:left;border:0;border-top:1px solid #eee;padding:13px 6px;border-radius:0;flex-wrap:nowrap;font-weight:500;overflow-wrap:anywhere}
+.entry img{width:60px;height:47px;object-fit:cover}.entry.current{background:#e6e8e9}.entry small{display:block;color:#666}
+.row{justify-content:space-between}.group>div{flex:1;min-width:160px}
+.tools{margin-top:18px}.thumb{padding:10px 0;border-bottom:1px solid #ddd}.thumb img{width:84px;height:64px;object-fit:cover;margin-right:auto}
+#coverImg{width:185px;margin-top:10px}input[type=file]{font-size:14px}p{color:#565659}small{font-size:13px;font-weight:normal}
+#status{width:92%;margin:18px auto 0;max-width:1480px;font-size:15px}
+#actions{position:sticky;bottom:0;background:white;padding:15px 0;border-top:1px solid #eee}
+dialog{width:95%;height:92%;padding:0;border:0}dialog button{margin:8px}iframe{border:0;width:100%;height:calc(100% - 62px)}
+#signin{margin:10vh auto;width:min(92%,430px);padding:36px}#signin button{width:100%;margin:22px 0 0}#signin img{width:124px;filter:brightness(0);margin:0 0 34px}
+[hidden]{display:none!important}#flash{position:fixed;right:16px;bottom:12px;padding:12px 18px;color:white;background:#17362d;z-index:99;max-width:90vw}#flash:empty{display:none}
+label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px}input[type=checkbox]{width:17px;height:17px}
+select{padding:10px 12px;border:1px solid #ccc;max-width:100%;font:inherit;background:white}nav button{white-space:nowrap}#fields img{width:100px;max-height:96px;object-fit:contain}
+#actions{background:#fff;position:sticky;bottom:0;padding:15px 0;border-top:1px solid #ddd;z-index:2}
+.entry{cursor:grab}.entry.current{border-left:3px solid #222}.entry.dragover{border-top:3px solid #2356ad}#entries{max-height:49vh}
+.part{background:#f3f4f6;padding:14px;margin:14px 0}.part textarea{min-height:120px}.danger{color:#953b28}button:disabled{opacity:.45}
+#desk{margin-bottom:90px}#stats{font-size:14px;margin:18px 4% 0}dialog{border:0;padding:0;width:94vw;height:93vh}dialog button{margin:10px}iframe{width:100%;height:calc(100% - 72px);border:0}
+@media(max-width:860px){main{display:block}aside{position:static;margin-bottom:16px}#entries{max-height:210px}header span{width:100%}form,aside{padding:14px}}
+aside{container-type:inline-size}
+#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tabs button{white-space:normal;overflow-wrap:anywhere;padding:10px 5px;line-height:1.3;min-height:42px;height:100%}
+@container (min-width:440px){#tabs{grid-template-columns:1fr 1fr 1.68fr 1.6fr}}
+#entries{overscroll-behavior:contain}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:4px 3px;cursor:auto}
+.entry:hover{background:#f5f6f7}
+.entry.current{background:#e6e8e9;padding-left:0}
+.entry-open{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 4px;border:0;background:transparent;overflow-wrap:anywhere;font-weight:500;min-height:60px}
+.entry-open:hover{background:transparent}
+.entry-open[draggable=true]{cursor:grab}
+.entry-open span{min-width:0}
+.entry img{flex:none}
+.row-controls{display:flex;gap:2px;align-items:center}
+.row-controls button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid transparent;background:transparent;font:600 19px/1 Arial;color:#373a3d}
+.row-controls button:disabled{opacity:.22;cursor:default}
+.row-controls button:enabled:hover,.row-controls button[aria-expanded=true]{background:white;border-color:#babdc1}
+.arrows{display:grid}
+.arrows button{height:32px}
+.options{position:fixed;z-index:105;background:white;border:1px solid #ddd;border-radius:9px;padding:5px;box-shadow:0 6px 26px #0002;min-width:164px;max-height:calc(100dvh - 16px);overflow:auto}
+.options button{display:block;width:100%;text-align:left;border:0;border-radius:5px;padding:10px 13px}
+.options button.danger{border-top:1px solid #eee}
+button:focus-visible{outline:2px solid #1769b0;outline-offset:-2px}
+@container (max-width:340px){.entry img{width:43px;height:38px}.entry-open{gap:6px;font-size:13px}.entry small{font-size:12px}}
+@media(pointer:coarse){.row-controls button{width:40px;height:40px}}
+.arrows button{font-size:0}.arrows button:before{content:"";display:block;width:8px;height:8px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:translateY(2px) rotate(45deg)}.arrows button+button:before{transform:translateY(-2px) rotate(225deg)}
+</style>
+<form id="signin" hidden><a href="/"><img src="/idmax-white.png" alt="IDMAX"></a><h1 id="welcome">Đăng nhập</h1><p id="help"></p><label>Email<input type="email" id="email" autocomplete="username" required></label><label>Mật khẩu<input id="pass" type="password" minlength="12" autocomplete="current-password" required></label><label id="confirmField" hidden>Nhập lại mật khẩu<input type="password" autocomplete="new-password" id="confirmPass"></label><label hidden id="keyField">Mã thiết lập một lần<input id="setupKey" type="password" autocomplete="off"></label><button class="primary" id="enter">Đăng nhập</button><p id="error" role="alert"></p></form>
+<div id="desk" hidden><header><a href="/" target="_blank"><img src="/idmax-white.png" alt="IDMAX"></a><span id="identity"></span><button id="home">Xem website</button><button id="account">Tài khoản</button><button id="history">Lịch sử</button><button id="logout">Đăng xuất</button></header>
+<div id="stats"></div><main><aside><nav id="tabs"></nav><div class="tools"><input id="query" placeholder="Tìm kiếm…" type="search"><button class="primary" id="add"></button></div><p id="orderHelp">Dùng ↑ ↓ hoặc kéo thả để đổi thứ tự ngay. Chọn ⋯ để sửa, nhân bản hoặc xóa.</p><div id="entries"></div></aside>
+<form id="editor"><h1 id="heading"></h1><div id="fields"></div><div class="tools" id="actions"></div></form></main></div>
+<div role="status" id="flash"></div><dialog><button id="close">Đóng xem trước</button><iframe sandbox title="Xem trước"></iframe></dialog>
+<script src="/admin.js?v=10"></script></html>

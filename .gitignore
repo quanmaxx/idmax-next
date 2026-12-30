@@ -1,5 +1,7 @@
-.next
-out
-node_modules
-.DS_Store
-.env*.local
+.local/
+.env
+.dev.vars
+.wrangler/
+node_modules/
+
+dist/

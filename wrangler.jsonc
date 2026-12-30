@@ -1,0 +1,6 @@
+{
+ "name":"idmax-portfolio","main":"dist/server/index.js","compatibility_date":"2026-01-15",
+ "assets":{"directory":"dist/client","binding":"ASSETS"},
+ "r2_buckets":[{"binding":"BUCKET","bucket_name":"idmax-private"}],
+ "build":{"command":"node build.mjs"}
+}
